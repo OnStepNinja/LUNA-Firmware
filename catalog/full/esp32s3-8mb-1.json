@@ -130,6 +130,17 @@
  "data": [],
  "news": [
   {
+   "date": "2026-11-30",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "NS-4000 (German equatorial) and the star chart for ESP32-S3 are out (test distribution)"
+   },
+   "body": {
+    "en": "NS-4000 v1.2.26 (German equatorial) and the star chart now run on ESP32-S3 boards (N8R8 and N16R8). In LUNA Store on an ESP32-S3 board with LUNA Base, install NS-4000 and both \"Star chart\" and \"Star chart data\". You can install LUNA Base over USB from https://onstepninja.github.io/LUNA-Firmware/install/ The pins differ from the ESP32 version and may still change, so read the firmware description in the Store before wiring. It has not been tested with motors yet. The fork and alt-azimuth versions are in preparation. ESP32 and ESP32-S3 use different firmware, and the S3 firmware is not listed in LUNA Store on ESP32 boards."
+   }
+  },
+  {
    "date": "2026-11-27",
    "level": "info",
    "product": "*",
@@ -138,17 +149,6 @@
    },
    "body": {
     "en": "LUNA Base can now be installed on ESP32-S3 boards (N8R8 and N16R8). The browser install page https://onstepninja.github.io/LUNA-Firmware/install/ picks the right build for the connected board. Firmware for the S3 will be added to LUNA Store step by step."
-   }
-  },
-  {
-   "date": "2026-11-29",
-   "level": "info",
-   "product": "*",
-   "title": {
-    "en": "NS-4000 (German equatorial) and the star chart for ESP32-S3 (test distribution)"
-   },
-   "body": {
-    "en": "NS-4000 v1.2.26 (German equatorial) and the star chart are now available for ESP32-S3 boards. The star chart needs 2 files: \"Star chart\" and \"Star chart data\". The pins differ from the ESP32 version, so read the firmware description before wiring. It has not been tested with motors yet. The fork and alt-azimuth versions are in preparation. Firmware for ESP32 cannot be installed on this board."
    }
   },
   {
