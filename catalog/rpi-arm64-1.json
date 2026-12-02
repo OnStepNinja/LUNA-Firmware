@@ -1,0 +1,22 @@
+{
+ "format": 1,
+ "updated": "2026-11-10",
+ "base": [
+  {
+   "product": "LUNA-PI-BASE",
+   "name": "LUNA Base for Raspberry Pi",
+   "version": "0.3.3",
+   "layout": "rpi-arm64-1",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/pi/luna-pi-base-0.3.3.zip",
+   "size": 30553,
+   "sha256": "eee735122502229e19a31777780a7a0f56e52ed0a18f654d8a06f1834130dd45",
+   "title": {
+    "en": "LUNA Base for Raspberry Pi"
+   },
+   "changes": {
+    "en": "The first version of LUNA Base for Raspberry Pi in the LUNA Store. When the Pi is on your home Wi-Fi, the Base can be updated from the LUNA Store. If the new Base does not work, the Pi goes back by itself."
+   },
+   "license": "Freeware"
+  }
+ ]
+}

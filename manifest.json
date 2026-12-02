@@ -6,6 +6,7 @@
   "esp32s3-8mb-1": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/catalog/esp32s3-8mb-1.json",
   "full:esp32-4mb-1": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/catalog/full/esp32-4mb-1.json",
   "full:esp32s3-8mb-1": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/catalog/full/esp32s3-8mb-1.json",
-  "info": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/catalog/info.json"
+  "info": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/catalog/info.json",
+  "rpi-arm64-1": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/catalog/rpi-arm64-1.json"
  }
 }
