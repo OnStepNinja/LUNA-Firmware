@@ -130,6 +130,17 @@
  "data": [],
  "news": [
   {
+   "date": "2026-12-07",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "LUNA Base for Raspberry Pi in development: the Pi camera becomes an Alpaca camera (prototype)"
+   },
+   "body": {
+    "en": "With a Raspberry Pi Zero 2 W and a camera (IMX219), the Pi now works as an Alpaca camera. We have taken pictures with it from NINA and from LUNA Imaging on the NS-4000. The camera program will be installed from the Store. IMX335 and IMX290 support is planned. This is still a prototype and there is no release date yet. Photos and details on the BBS: https://github.com/OnStepNinja/LUNA-Store/discussions"
+   }
+  },
+  {
    "date": "2026-11-30",
    "level": "info",
    "product": "*",
