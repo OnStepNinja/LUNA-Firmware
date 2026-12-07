@@ -517,6 +517,25 @@
    "changes": {
     "en": "Preview (prototype). Captures images with an ASCOM Alpaca camera from the board's web page and keeps them in your browser (thumbnails, star count and HFR, save as FITS / PNG). This first preview has the capture functions only; autofocus and on-board autoguiding will follow. Not all functions have been tested on real equipment yet. Would anyone like to try it? After downloading, open http://<board IP>/luna_imaging_en.html and press \"Find Alpaca devices\". Your Alpaca server must allow the board's address by CORS. Feedback is welcome on the Q&A board."
    }
+  },
+  {
+   "product": "NS-4000 / NS-5000X",
+   "name": "luna_imaging_en.html",
+   "version": "0.22",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/apps/en/0.22/luna_imaging_en.html",
+   "size": 164483,
+   "sha256": "f167ca8fca07b6b1452889b8001f0d5486463aa4fb6ac26c1afb4f1220af44dd",
+   "title": {
+    "en": "LUNA Imaging (preview): capture with an Alpaca camera"
+   },
+   "category": {
+    "en": "Tools"
+   },
+   "license": "Freeware (apps/common/LICENSE)",
+   "changes": {
+    "en": "v0.22: a \"Gain\" field for capture (leave it empty to keep the camera's setting; the camera's range is shown when you connect). On LUNA Camera S3, 0 = auto and 1 to 30 = fixed exposure and gain. Preview (prototype). Captures images with an ASCOM Alpaca camera from the board's web page and keeps them in your browser (thumbnails, star count and HFR, save as FITS / PNG). This preview has the capture functions only; autofocus and on-board autoguiding will follow. Not all functions have been tested on real equipment yet. After downloading, open http://<board IP>/luna_imaging_en.html and press \"Find Alpaca devices\". Your Alpaca server must allow the board's address by CORS. Feedback is welcome on the Q&A board."
+   }
   }
  ],
  "data": [
