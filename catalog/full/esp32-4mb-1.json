@@ -623,6 +623,17 @@
  ],
  "news": [
   {
+   "date": "2026-12-09",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "LUNA Base 0.9.5 is out (the browser install page is updated too)"
+   },
+   "body": {
+    "en": "When you save the Wi-Fi settings, LUNA Base now connects to your home Wi-Fi without a restart and shows the IP address as a link under \"STA Address\" (in about 20–60 seconds). LUNA Store items also show their release date in the details. On both ESP32 and ESP32-S3 boards, you can update without USB from \"LUNA Base English 0.9.5\" in LUNA Store. After the update, please download your firmware again. The browser page for installing over USB, https://onstepninja.github.io/LUNA-Firmware/install/ , is also 0.9.5 now (your Wi-Fi and other settings are kept)."
+   }
+  },
+  {
    "date": "2026-12-07",
    "level": "info",
    "product": "*",
