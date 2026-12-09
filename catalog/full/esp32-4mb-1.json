@@ -647,6 +647,17 @@
    "level": "info",
    "product": "*",
    "title": {
+    "en": "LUNA Imaging v0.24 is out (color display)"
+   },
+   "body": {
+    "en": "LUNA Imaging (preview), which captures with an Alpaca camera, is now v0.24. Images from color cameras (RGGB and RGB) are shown in color, and FITS, PNG and thumbnails are saved in color. You can switch to \"Show in mono\", and a button opens the camera's setup page. Download \"luna_imaging_en.html 0.24\" from \"Tools\" in LUNA Store and open http://<board IP>/luna_imaging_en.html . If the page is already open, press F5 to reload it. Feedback is welcome on the Q&A board."
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "level": "info",
+   "product": "*",
+   "title": {
     "en": "LUNA Base 0.9.5 is out (the browser install page is updated too)"
    },
    "body": {
