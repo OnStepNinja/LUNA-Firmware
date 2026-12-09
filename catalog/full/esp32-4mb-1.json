@@ -6,19 +6,20 @@
    "product": "LUNA-BASE-UPDATER",
    "mark": "LUNA Base Updater v",
    "name": "LUNA Base (Store) upgrade",
-   "version": "0.9.3",
+   "version": "0.9.5",
+   "date": "2026-12-09",
    "lang": "en",
    "layout": "esp32-4mb-1",
    "chip": "esp32",
    "minBase": "0.7.0",
-   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/LUNA_Base_Updater_v0.9.3_en.bin",
-   "size": 1323104,
-   "sha256": "a3c4d2dc2dd64da76df7b666b25da99a4df8ddf5a873f4f4e32a22e704f9e4fd",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/LUNA_Base_Updater_v0.9.5_en.bin",
+   "size": 1323760,
+   "sha256": "773217b980b1b9dc75674ac1ea68b5e850481f1cf55b6fbcbf77d0b9c02550b0",
    "title": {
-    "en": "Upgrades LUNA Base to v0.9.3. A program runs for a short time and then LUNA Base comes back. After that, please download your firmware again"
+    "en": "Upgrades LUNA Base to v0.9.5. A program runs for a short time and then LUNA Base comes back. After that, please download your firmware again"
    },
    "changes": {
-    "en": "Fixed in LUNA Base v0.9.3: with a dev server set, LUNA Store sometimes showed only a few tabs (it now reads the dev catalog after the public catalog). While the dev server card is closed, the dev catalog is not read. No USB needed. It takes about 20 seconds (do not switch off). Your Wi-Fi settings and firmware settings are kept. If the page does not change after the last beeps, reload the page"
+    "en": "Fixed in LUNA Base v0.9.5: after you save the Wi-Fi settings, the page checks every 10 seconds without a restart and shows the home Wi-Fi IP address as a link under \"STA Address\" when connected (\"Connecting…\" while waiting, \"Cannot connect\" after 2 minutes). A note next to the Save button: \"Connects automatically in 20–60 seconds.\" LUNA Store items show their release date in the details. No USB needed. It takes about 20 seconds (do not switch off). Your Wi-Fi settings and firmware settings are kept.If the page does not change after the last beeps, reload the page"
    },
    "license": "Freeware",
    "hw": "base",

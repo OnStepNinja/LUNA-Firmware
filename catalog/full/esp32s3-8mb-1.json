@@ -3,6 +3,32 @@
  "updated": "2026-11-10",
  "firmware": [
   {
+   "product": "LUNA-BASE-UPDATER",
+   "mark": "LUNA Base Updater v",
+   "name": "LUNA Base (Store) upgrade",
+   "version": "0.9.5",
+   "date": "2026-12-09",
+   "lang": "en",
+   "layout": "esp32s3-8mb-1",
+   "chip": "esp32s3",
+   "minBase": "0.7.0",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/LUNA_Base_Updater_v0.9.5_en_s3.bin",
+   "size": 1270832,
+   "sha256": "4efdddb25bc8ddbd342f2bba54e868c5f7ebde729f6edeba95471741513bec8c",
+   "title": {
+    "en": "Upgrades LUNA Base to v0.9.5. A program runs for a short time and then LUNA Base comes back. After that, please download your firmware again"
+   },
+   "changes": {
+    "en": "Fixed in LUNA Base v0.9.5: after you save the Wi-Fi settings, the page checks every 10 seconds without a restart and shows the home Wi-Fi IP address as a link under \"STA Address\" when connected (\"Connecting…\" while waiting, \"Cannot connect\" after 2 minutes). A note next to the Save button: \"Connects automatically in 20–60 seconds.\" LUNA Store items show their release date in the details. No USB needed. It takes about 20 seconds (do not switch off). Your Wi-Fi settings and firmware settings are kept.If the page does not change after the board LED blinks 3 times, reload the page"
+   },
+   "license": "Freeware",
+   "hw": "base",
+   "color": "gray",
+   "category": {
+    "en": "LUNA Base"
+   }
+  },
+  {
    "product": "NS-4000",
    "mark": "LUNA OnStepNinja NS-4000 v",
    "name": "OnStepNinja NS-4000",
