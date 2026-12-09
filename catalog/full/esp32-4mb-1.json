@@ -557,6 +557,26 @@
    "changes": {
     "en": "v0.24: a \"Show in mono\" option for color images and an \"Open the camera's setup page\" button. The camera's color type is read again at every capture, so you do not need to reconnect after changing it on the setup page. Help (i) and \"How to capture\" in the capture panel. v0.23: color display (RGGB is debayered in the browser; 3-plane RGB images are accepted too). Color balance: \"gray background\" or \"as the camera gives\". FITS, PNG and thumbnails are in color; star count and HFR are still measured on the mono values. Preview (prototype) with the capture functions only. After downloading, open http://<board IP>/luna_imaging_en.html and press \"Find Alpaca devices\". Your Alpaca server must allow the board's address by CORS. Feedback is welcome on the Q&A board."
    }
+  },
+  {
+   "product": "NS-4000 / NS-5000X",
+   "name": "luna_imaging_en.html",
+   "version": "0.28",
+   "date": "2026-12-10",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/apps/en/0.28/luna_imaging_en.html",
+   "size": 182462,
+   "sha256": "cca47073b116ae2ec9b2856aad284398bab88e337bcb1b01157afb03a752063d",
+   "title": {
+    "en": "LUNA Imaging (preview): capture with an Alpaca camera"
+   },
+   "category": {
+    "en": "Tools"
+   },
+   "license": "Freeware (apps/common/LICENSE)",
+   "changes": {
+    "en": "v0.28: a \"Hide hot pixels in the view too (saved images unchanged)\" check box removes the small red and blue dots from the view. Saved images and FITS are not changed. v0.27: hot pixels are left out only when stars are measured (star count and HFR; tested with a Raspberry Pi camera under a real sky at -5 C). The number left out is shown as \"hot\" in the result, and as HOTPIX in the FITS header. v0.25: a link to the LUNA Project and a license / support window (heart) at the top. Preview (prototype) with the capture functions only. After downloading, open http://<board IP>/luna_imaging_en.html and press \"Find Alpaca devices\". Your Alpaca server must allow the board's address by CORS. Feedback is welcome on the Q&A board."
+   }
   }
  ],
  "data": [
