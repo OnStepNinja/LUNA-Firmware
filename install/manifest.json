@@ -1,6 +1,6 @@
 {
  "name": "LUNA Base",
- "version": "0.9.3",
+ "version": "0.9.5",
  "new_install_prompt_erase": false,
  "new_install_improv_wait_time": 0,
  "builds": [
@@ -20,7 +20,7 @@
      "offset": 57344
     },
     {
-     "path": "LUNABase_v0.9.3_en.bin",
+     "path": "LUNABase_v0.9.5_en.bin",
      "offset": 65536
     }
    ]
@@ -41,7 +41,7 @@
      "offset": 57344
     },
     {
-     "path": "LUNABase_s3_v0.9.3_en.bin",
+     "path": "LUNABase_s3_v0.9.5_en.bin",
      "offset": 65536
     }
    ]
