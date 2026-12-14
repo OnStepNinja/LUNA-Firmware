@@ -33,6 +33,7 @@
    "mark": "LUNA OnStepNinja NS-4000 v",
    "name": "OnStepNinja NS-4000",
    "version": "1.2.26",
+   "date": "2026-11-29",
    "lang": "en",
    "layout": "esp32s3-8mb-1",
    "chip": "esp32s3",
@@ -140,6 +141,7 @@
    "product": "NS-4000 / NS-5000X",
    "name": "starchart_en.html",
    "version": "0.9.3",
+   "date": "2026-11-22",
    "lang": "en",
    "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/apps/common/0.9.3/starchart_en.html",
    "size": 99463,
@@ -159,6 +161,7 @@
    "product": "NS-4000 / NS-5000X",
    "name": "starchart_en_data.js",
    "version": "0.9.1",
+   "date": "2026-10-27",
    "lang": "en",
    "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/apps/common/starchart_en_data.js",
    "size": 90749,
@@ -177,6 +180,17 @@
  ],
  "data": [],
  "news": [
+  {
+   "date": "2026-12-14",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "LUNA Camera S3 v0.3.0 is out: turn an ESP32-S3 camera board into an Alpaca camera, for free (test distribution)"
+   },
+   "body": {
+    "en": "The easy-to-get Freenove ESP32-S3 camera board (ESP32-S3 WROOM CAM N16R8 with the GC0308 camera) becomes an Alpaca camera with free firmware. You can take images with NINA and LUNA Imaging (640x480, color or mono). Three steps: (1) Connect the board by USB and install LUNA Base from https://onstepninja.github.io/LUNA-Firmware/install/ . (2) Set your home Wi-Fi in LUNA Base. (3) In LUNA Store, open \"Firmware\", download \"LUNA Camera S3 0.3.0\" and start it. \"LUNA Camera GC0308\" then appears in the Alpaca device search of NINA. It is a small 8-bit camera, good for daytime scenes, indoors and learning Alpaca, but not for stars at night. Other cameras (such as the OV5640) are not supported. Feedback is welcome on the Q&A board."
+   }
+  },
   {
    "date": "2026-12-09",
    "level": "info",
