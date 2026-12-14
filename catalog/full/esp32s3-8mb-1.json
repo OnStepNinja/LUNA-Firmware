@@ -63,6 +63,28 @@
    "category": {
     "en": "NS-4000/5000"
    }
+  },
+  {
+   "product": "LUNA-CAMERA-S3",
+   "mark": "LUNA Camera S3 v",
+   "name": "LUNA Camera S3",
+   "version": "0.3.0",
+   "date": "2026-12-14",
+   "lang": "en",
+   "layout": "esp32s3-8mb-1",
+   "chip": "esp32s3",
+   "status": "test",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/LUNA_Camera_S3_v0.3.0.bin",
+   "size": 893024,
+   "sha256": "7f635a5a300750599f6354aa07922046aea9ae32b5b0d9fbee441eb05699ac98",
+   "title": {
+    "en": "Test distribution. Turns an ESP32-S3 camera board into an Alpaca camera (Freenove ESP32-S3 WROOM CAM, GC0308)"
+   },
+   "changes": {
+    "en": "Test distribution, first release. Take images over Wi-Fi from NINA or LUNA Imaging (640x480, color or monochrome). Only for the Freenove ESP32-S3 WROOM CAM (N16R8) with its GC0308 camera. Not suited to stars at night. The OV5640 is not supported. The Wi-Fi of the board has no password and the setup page has no PIN. See the text below"
+   },
+   "license": "Freeware (see the text below). Includes Apache 2.0 and LGPL 2.1 parts",
+   "readme": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/docs/camera_s3/luna_camera_s3_en.txt"
   }
  ],
  "hardware": {

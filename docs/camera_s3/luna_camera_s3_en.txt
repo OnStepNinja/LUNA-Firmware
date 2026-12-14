@@ -1,0 +1,40 @@
+LUNA Camera S3  v0.3.0 (test distribution)
+
+Firmware that turns an ESP32-S3 camera board into an ASCOM Alpaca camera. NINA and LUNA Imaging can take images over Wi-Fi.
+
+== Supported board
+- Tested only on the Freenove ESP32-S3 WROOM CAM (N16R8) with the GC0308 camera that comes with it
+- Other ESP32-S3 camera boards may use different camera pins and may not work
+- The OV5640 is not supported. With the module we tried, images came out but Wi-Fi almost stopped working. The OV2640 and OV3660 are untested
+
+== What it does
+- 640x480. Color (Bayer RGGB, or RGB in 3 planes) and monochrome, bin 1 and 2, subframes
+- Exposures from 0.01 to 60 s. One frame is at most about 2 s; longer exposures add up several frames
+- Gain 0 = auto, 1 to 30 = fixed. Use 1 to 30 to keep the same brightness from image to image
+- A setup page with a test frame and the color setting
+
+== What it is not good for
+- Not for stars at night. It is a small 8-bit camera: a dark sky is cut to black, and adding frames brings back almost no stars
+- Use it for daytime scenes, indoors, and for learning or checking Alpaca cameras
+
+== How to use it
+1. On a board with LUNA Base for ESP32-S3, set your home Wi-Fi (2.4 GHz)
+2. In LUNA Store open Firmware, download this and start it
+3. Search for Alpaca devices in NINA or LUNA Imaging and choose "LUNA Camera GC0308"
+4. If it is not found, enter its home Wi-Fi address and port 80
+5. For a test frame and the color setting, open http://(address)/setup in a browser
+6. To go back to LUNA Base, open http://(address)/ and press "Back to LUNA Base"
+- Without a home Wi-Fi, join the Wi-Fi of the board, "LUNA-CAM-xxxx" (no password), and use 192.168.4.1
+
+== Notes
+- Test distribution. ConformU (the official ASCOM test) and long continuous use have not been tested yet
+- The Wi-Fi of the board has no password and the setup page has no PIN, so people nearby can use it. Be careful where you point the camera
+- Always switch the power off before you change the camera module
+
+== License and parts
+- Freeware: personal, non-commercial use is free; copies to friends at cost are allowed; no sales, no commercial use, no re-hosting
+- Included parts: arduino-esp32 2.0.17 (LGPL 2.1), ESP-IDF and esp32-camera (Apache License 2.0)
+- Because of the LGPL 2.1, the relink kit is distributed in the Releases of LUNA-Firmware on GitHub (camera-s3-v0.3.0). The source of the camera program is not published
+- Provided as is, without any warranty
+
+LUNA Project: https://github.com/OnStepNinja
