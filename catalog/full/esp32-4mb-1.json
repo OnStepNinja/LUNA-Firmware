@@ -121,6 +121,11 @@
    },
    "changes": {
     "en": "Test distribution. It answers as OnStep, so On-Cue, NINA and the star chart can connect. GOTO speed is set in pps and the sidereal rate correction in ppm (no speed table). NS-5000X settings (steps per revolution, direction, acceleration etc.) are taken over at the first start. Meridian limits are in minutes of time, as in OnStep. English settings page"
+   },
+   "hw": "ns4000",
+   "color": "pink",
+   "category": {
+    "en": "NS-4000/5000"
    }
   },
   {
@@ -308,7 +313,7 @@
  "hardware": {
   "ns4000": {
    "name": {
-    "en": "NS-4000 board (NS-5000X, NS-4000)"
+    "en": "NS-4000 board (NS-5000X, NS-5000Z, NS-4000)"
    },
    "note": {
     "en": "Choose the one that matches your mount (German equatorial, fork or alt-azimuth)"

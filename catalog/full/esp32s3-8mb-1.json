@@ -91,7 +91,7 @@
  "hardware": {
   "ns4000": {
    "name": {
-    "en": "NS-4000 board (NS-5000X, NS-4000)"
+    "en": "NS-4000 board (NS-5000X, NS-5000Z, NS-4000)"
    },
    "note": {
     "en": "Choose the one that matches your mount (German equatorial, fork or alt-azimuth)"
