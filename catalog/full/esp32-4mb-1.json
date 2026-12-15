@@ -400,6 +400,26 @@
    }
   },
   {
+   "product": "NS-4000 / NS-5000X / NS-5000Z",
+   "name": "starchart_en.html",
+   "version": "0.9.4",
+   "date": "2026-12-15",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/apps/common/0.9.4/starchart_en.html",
+   "size": 109259,
+   "sha256": "5422bc0b742b3223abfec26a21f09a3375bae08ed4d577487bc92f693bc65e78",
+   "title": {
+    "en": "Star chart (English)"
+   },
+   "category": {
+    "en": "Star chart"
+   },
+   "license": "Freeware (apps/common/LICENSE)",
+   "changes": {
+    "en": "Needs 2 files: this one and \"Star chart data\". Download both. New in 0.9.4: the NS-5000Z is shown as DOG NS-5000Z; its GOTO speed is set in pps per axis or as a multiple of sidereal, the Tracking tab shows the sidereal correction (ppm), and the manual move speed has the same 4 steps as the handbox (GOTO, 20x, 8x, 0.5x). The ground below the horizon is shaded (layer \"Ground\")"
+   }
+  },
+  {
    "product": "NS-4000 / NS-5000X",
    "name": "starchart_en.html",
    "version": "0.9.1",
