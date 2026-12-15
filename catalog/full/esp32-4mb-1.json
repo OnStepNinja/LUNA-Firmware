@@ -103,6 +103,27 @@
    }
   },
   {
+   "product": "NS-5000Z",
+   "mark": "DOG NS-5000Z Ver",
+   "name": "DOG NS-5000Z",
+   "version": "0.14",
+   "date": "2026-12-15",
+   "layout": "esp32-4mb-1",
+   "chip": "esp32",
+   "status": "test",
+   "license": "PolyForm Noncommercial",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/NS5000Z_v0.14_en.bin",
+   "size": 1367008,
+   "sha256": "2cb39342dc4f0b8c47a742c8aa37d810fae4a22e719aaa102927f8a4921db1a8",
+   "title": {
+    "en": "Test distribution. Successor of the NS-5000 mount firmware (speeds set in pps)"
+   },
+   "changes": {
+    "en": "Test distribution. It answers as OnStep, so On-Cue, NINA and the star chart can connect. GOTO speed is set in pps and the sidereal rate correction in ppm (no speed table). NS-5000X settings (steps per revolution, direction, acceleration etc.) are taken over at the first start. Meridian limits are in minutes of time, as in OnStep. English settings page"
+   }
+  },
+  {
    "product": "NS-4000-FORK",
    "mark": "LUNA OnStepNinja NS-4000 Fork v",
    "name": "OnStepNinja NS-4000 Fork",
