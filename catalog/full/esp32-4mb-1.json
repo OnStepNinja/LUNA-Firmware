@@ -106,6 +106,44 @@
    "product": "NS-5000Z",
    "mark": "DOG NS-5000Z Ver",
    "name": "DOG NS-5000Z",
+   "version": "0.23",
+   "date": "2026-12-26",
+   "layout": "esp32-4mb-1",
+   "chip": "esp32",
+   "status": "test",
+   "license": "PolyForm Noncommercial",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/NS5000Z_v0.23_en.bin",
+   "size": 1393152,
+   "sha256": "d564951b67af7825d0dd88635e75fbf97bcdf6adc06daafbf95a14b67d01a4e7",
+   "title": {
+    "en": "Test distribution. Firmware for German equatorial mounts. Runs on the same board as the NS-4000"
+   },
+   "changes": {
+    "en": "Now supports the direction buttons and SEL of the wired handbox, Serial 2 (GPIO16 = RX, GPIO17 = TX) and Stellarium (with StellaDesk). NS-4000 settings are not taken over: write them down first, and set the steps per revolution, speeds and directions before you move the motors. Pins, circuit diagram and settings are in the text below"
+   },
+   "readme": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/docs/ns5000z/ns5000z_en.txt",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/images/en/ns4000_esp32_circuit_v3.png",
+     "caption": {
+      "en": "Basic ESP32 circuit (shared with the NS-4000; Serial 2 is GPIO16 and 17)"
+     }
+    }
+   ],
+   "hw": "ns4000",
+   "color": "pink",
+   "variant": {
+    "en": "German equatorial"
+   },
+   "category": {
+    "en": "NS-4000/5000"
+   }
+  },
+  {
+   "product": "NS-5000Z",
+   "mark": "DOG NS-5000Z Ver",
+   "name": "DOG NS-5000Z",
    "version": "0.14",
    "date": "2026-12-15",
    "layout": "esp32-4mb-1",
@@ -124,6 +162,9 @@
    },
    "hw": "ns4000",
    "color": "pink",
+   "variant": {
+    "en": "German equatorial"
+   },
    "category": {
     "en": "NS-4000/5000"
    }
@@ -308,6 +349,41 @@
    "category": {
     "en": "LUNA"
    }
+  },
+  {
+   "product": "LUNA-BT-SERIAL",
+   "mark": "LUNA BT Serial v",
+   "name": "LUNA BT Serial",
+   "version": "0.1.0",
+   "date": "2026-12-26",
+   "layout": "esp32-4mb-1",
+   "chip": "esp32",
+   "status": "test",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/LUNA_BT_Serial_v0.1.0.bin",
+   "size": 1077936,
+   "sha256": "e99b78138a39ef956c319e496d1ef843c628a2a97b4fe9cb07df4c7495c5259d",
+   "title": {
+    "en": "Test distribution. Adapter between the Bluetooth of a PC (COM port) and Serial 2 of the NS-4000 / NS-5000Z"
+   },
+   "changes": {
+    "en": "Install it on a second ESP32 board, not on the mount controller. Wiring: adapter GPIO17 (TX) to controller GPIO16 (RX), adapter GPIO16 (RX) to controller GPIO17 (TX), and GND to GND. 3.3V signals, 9600 bps. It does not run on the S3 or C3. LED (GPIO25): short blinks = waiting, on = connected. To return to LUNA Base, hold the BOOT button for 5 seconds and release it. The wiring diagram and the pairing steps are in the text below"
+   },
+   "license": "Freeware (see the text below). Includes Apache 2.0 and LGPL 2.1 parts",
+   "readme": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/docs/btserial/luna_bt_serial_en.txt",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/images/en/luna_bt_serial_wiring.png",
+     "caption": {
+      "en": "LUNA BT Serial wiring diagram"
+     }
+    }
+   ],
+   "hw": "btserial",
+   "color": "blue",
+   "category": {
+    "en": "Bluetooth"
+   }
   }
  ],
  "hardware": {
@@ -355,6 +431,18 @@
    },
    "tab": {
     "en": "LUNA Base"
+   }
+  },
+  "btserial": {
+   "name": {
+    "en": "Bluetooth adapter board (a second ESP32)"
+   },
+   "note": {
+    "en": "For the adapter board only. Do not install it on a mount controller (NS-4000 or NS-5000)"
+   },
+   "warn": true,
+   "tab": {
+    "en": "Bluetooth"
    }
   }
  },
@@ -418,6 +506,27 @@
    "changes": {
     "en": "Needs 2 files: this one and \"Star chart data\". Download both. New in 0.9.4: the NS-5000Z is shown as DOG NS-5000Z; its GOTO speed is set in pps per axis or as a multiple of sidereal, the Tracking tab shows the sidereal correction (ppm), and the manual move speed has the same 4 steps as the handbox (GOTO, 20x, 8x, 0.5x). The ground below the horizon is shaded (layer \"Ground\")"
    }
+  },
+  {
+   "product": "NS-5000Z",
+   "name": "stelladesk.html",
+   "version": "0.2.1",
+   "date": "2026-12-26",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/apps/common/0.2.1/stelladesk.html",
+   "size": 33662,
+   "sha256": "08fd0f0121e56042842a14fc834296b1440595e918a6059dc99e94f9ef7c3acf",
+   "title": {
+    "en": "StellaDesk: Stellarium on your PC as the sky chart of the NS-5000Z"
+   },
+   "category": {
+    "en": "Star chart"
+   },
+   "license": "Freeware (see the text below)",
+   "changes": {
+    "en": "Test distribution. Only for the NS-5000Z (v0.20 or later). Stellarium is a free planetarium program used all over the world (stellarium.org). StellaDesk shows the telescope position in Stellarium, and lets you GOTO or sync to the object you selected there. It also has a time rehearsal, a camera frame and the meridian limit lines. How to prepare Stellarium (the Remote Control plugin) and how to use it are in the text below. English and Japanese"
+   },
+   "readme": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/docs/stelladesk/stelladesk_en.txt"
   },
   {
    "product": "NS-4000 / NS-5000X",
@@ -731,6 +840,17 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-26",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "NS-5000Z 0.23 (German equatorial), StellaDesk and a Bluetooth adapter are out (test distribution)"
+   },
+   "body": {
+    "en": "(1) DOG NS-5000Z 0.23: SEL and the direction buttons of the wired handbox now work, and Serial 2 was added. Settings of the NS-4000 are not taken over, so write them down before you change. (2) StellaDesk: makes Stellarium, the free planetarium program on your PC, the sky chart of the NS-5000Z. (3) LUNA BT Serial: turns a second ESP32 into an adapter between the Bluetooth of a PC and Serial 2. Wiring and instructions are under each item in LUNA Store. Feedback is welcome on the Q&A board."
+   }
+  },
   {
    "date": "2026-12-14",
    "level": "info",
