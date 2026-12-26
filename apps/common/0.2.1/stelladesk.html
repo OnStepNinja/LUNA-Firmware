@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>StellaDesk v0.2.1</title>
+<meta name="description" content="StellaDesk: PC の Stellarium を星図の画面にして NS-5000Z を動かします(日本語・English)。テストの時刻・写野枠・選んだ天体の GOTO">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  StellaDesk v0.2.1  NS-5000Z(v0.20 以降。言語は 0.18、線の表示と子午線限界は 0.19、限界の名前の英語は 0.20 から)と PC の Stellarium をつなぐアプリ
+  2026-12-22 v0.2.1 フォーク式など、ドイツ式でない NS-5000Z(v0.21 以降の mount)では、子午線限界の線の行を出さない
+  2026-12-21 v0.2.0 1 つのファイルで日本語・English(右上のボタンでアプリと Stellarium の両方を切り替え。初めては端末の言語)。
+                    ファイル名を stelladesk_ja.html → stelladesk.html に
+  2026-12-21 v0.1.2 名前から(暫定)を外し、版を見出しに。Stellarium の IP を左、言語(日本語・English)を右上に。
+                    「Stellarium の設定」カード: 天体情報・赤道座標の線・地平座標の線・子午線・子午線限界(西・東)の線。
+                    「Stellarium の準備」カード: 準備のしかた(リモートコントロールの設定)と、AI に聞く文のコピー
+  2026-12-21 v0.1.1 GOTO の確認を無くした(同期は確認する)。「試し中」→「テスト中」、「今」→「ただ今」。Stellarium の言語(日本語・英語)の切り替え
+  2026-12-21 v0.1.0 初版。基板が正、Stellarium は星図の表示と天体の選択だけ。
+                    テストの時刻(ただ今・+1 時間・+2 時間・今夜・つまみ)、テスト中は GOTO・同期を止める。
+                    写野枠(カメラと焦点距離から計算、回転)、画面を望遠鏡へ、左上の天体情報の切り替え。
+                    Stellarium で選んだ天体を読み、GOTO・同期。STOP はいつでも。
+                    Stellarium の画面に、お知らせ(青)・警告(赤)・テスト中(黄)の文字を出す。
+                    更新はゆっくり(状態 5 秒、選んだ天体 3 秒、画面が隠れている間は止める)。
+  Copyright (c) 2026 Nishioka Sadahiko. All rights reserved. Freeware.
+-->
+<style>
+  :root{--bg:#05080f;--card:#151b26;--card2:#1d2533;--line:#2a3445;--txt:#e6edf3;--sub:#8b97a8;
+    --accent:#4da3ff;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif;
+    font-variant-numeric:tabular-nums;}
+  main{max-width:560px;margin:0 auto;padding:10px;}
+  header{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:4px 2px 8px;}
+  header h1{font-size:16px;color:var(--txt);margin:0;white-space:nowrap;}
+  header h1 small{font-size:11px;color:var(--sub);font-weight:500;margin-left:4px;}
+  header .lang{margin-left:auto;display:flex;gap:4px;}
+  header .lang button{padding:5px 9px;font-size:12px;border-radius:8px;}
+  .tg{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px;}
+  .tg:first-of-type{border-top:none;}
+  .sw{width:64px;padding:6px 0;font-size:13px;}
+  .sw.on{background:#14532d;border-color:var(--ok);}
+  .help{font-size:13px;line-height:1.7;color:var(--txt);}
+  .help ol{padding-left:20px;margin:6px 0;}
+  .help code{background:var(--card2);padding:1px 5px;border-radius:4px;}
+  textarea{width:100%;height:140px;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:8px;font-size:12px;padding:8px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--bad);box-shadow:0 0 6px var(--bad);}
+  .dot.on{background:var(--ok);box-shadow:0 0 6px var(--ok);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;}
+  .state{font-size:30px;font-weight:700;text-align:center;padding:14px 6px;border-radius:12px;margin-bottom:10px;}
+  .state.now{background:#0f2a20;color:var(--ok);border:1px solid #1f5c45;}
+  .state.sim{background:#2e2408;color:var(--warn);border:1px solid #6b5212;}
+  .state.off{background:#2a1214;color:var(--bad);border:1px solid #5c1f24;}
+  .state small{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:4px;}
+  h2{font-size:13px;color:var(--sub);font-weight:600;margin:0 0 8px;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;}
+  button:hover{border-color:var(--accent);}
+  button:disabled{opacity:.35;cursor:not-allowed;}
+  button.sel{background:#173252;border-color:var(--accent);}
+  .big{flex:1;font-size:20px;font-weight:700;padding:14px 8px;}
+  .goto{background:#123a66;border-color:#2b6cb0;}
+  .stop{background:#7f1d1d;border-color:#dc2626;font-size:22px;}
+  input[type=range]{width:100%;}
+  input[type=number],input[type=time],select{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px;font-size:14px;width:90px;}
+  select{width:auto;}
+  .obj{font-size:24px;font-weight:700;}
+  .sub{color:var(--sub);font-size:13px;line-height:1.6;}
+  .warn{color:var(--warn);} .bad{color:var(--bad);}
+  label{font-size:13px;color:var(--sub);}
+  #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#1d2533;border:1px solid var(--line);
+    padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;}
+  #toast.show{opacity:1;} #toast.err{border-color:var(--bad);color:var(--bad);}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>StellaDesk<small id="ver"></small></h1><div class="dot" id="dot"></div><span id="conn">Stellarium: —</span>
+    <div class="lang"><button data-lang="ja">日本語</button><button data-lang="en">English</button></div></header>
+
+  <div class="state off" id="state"><span id="stateTxt"></span><small id="stateSub"></small></div>
+
+  <div class="card">
+    <h2 data-t="selH"></h2>
+    <div class="obj" id="oName">—</div>
+    <div class="sub" id="oSub"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="big goto" id="bGoto" disabled>GOTO</button>
+      <button class="big" id="bSync" disabled data-t="sync"></button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="big stop" id="bStop">STOP</button></div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="timeH"></h2>
+    <div class="row">
+      <button id="tNow" class="sel" data-t="now"></button><button data-ofs="60" data-t="p1"></button><button data-ofs="120" data-t="p2"></button>
+      <button id="tNight" data-t="tonight"></button><input type="time" id="nightAt" value="22:00">
+    </div>
+    <div style="margin-top:10px"><input type="range" id="tDial" min="-120" max="720" step="10" value="0"></div>
+    <div class="sub" id="tDialTxt"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="fovH"></h2>
+    <div class="row">
+      <button id="fOn"></button>
+      <select id="cam"></select>
+      <label><span data-t="focal"></span> <input type="number" id="fl" min="10" max="10000" step="1"> mm</label>
+    </div>
+    <div class="row" id="customRow" style="margin-top:8px;display:none">
+      <label><span data-t="sensW"></span> <input type="number" id="sw" step="0.1"> mm</label><label><span data-t="sensH"></span> <input type="number" id="sh" step="0.1"> mm</label>
+    </div>
+    <div style="margin-top:8px"><label><span data-t="rot"></span> <span id="rotTxt">0°</span></label><input type="range" id="rot" min="0" max="180" step="1" value="0"></div>
+    <div class="sub" id="fovTxt"></div>
+    <div class="row" style="margin-top:8px"><button id="bCenter" data-t="center"></button></div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="setH"></h2>
+    <div class="tg"><span data-t="infoL"></span><span class="row"><button data-info="short" class="sel" data-t="iShort"></button><button data-info="none" data-t="iNone"></button><button data-info="all" data-t="iAll"></button></span></div>
+    <div class="tg"><span data-t="vEq"></span><button class="sw" data-view="eq">—</button></div>
+    <div class="tg"><span data-t="vAz"></span><button class="sw" data-view="az">—</button></div>
+    <div class="tg"><span data-t="vMer"></span><button class="sw" data-view="mer">—</button></div>
+    <div class="tg" id="limRow"><span><span data-t="vLim"></span> <span class="sub" id="limTxt"></span></span><button class="sw" data-view="lim">—</button></div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="prepH"></h2>
+    <div class="row"><button id="bHelp" data-t="howto"></button><button id="bCopy" data-t="copyAi"></button></div>
+    <div class="help" id="help" style="display:none">
+      <ol id="helpList"></ol>
+      <div class="sub" id="helpSt"></div>
+    </div>
+    <div id="copyBox" style="display:none;margin-top:8px">
+      <div class="sub" data-t="copyNote"></div>
+      <textarea id="aiText" readonly></textarea>
+    </div>
+  </div>
+  <div class="sub" style="text-align:center;margin:6px 0 20px" data-t="foot"></div>
+</main>
+<div id="toast"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const VERSION = "0.2.1";
+const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+const BASE = new URLSearchParams(location.search).get("host") || "";
+const API = BASE ? "http://" + BASE : "";
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("sd_" + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("sd_" + k, JSON.stringify(v)); }catch(e){} }
+};
+
+// ---- 言葉(日本語・English) ----
+const L = {
+  ja: {
+    selH: "選んだ天体(Stellarium でクリック)", sync: "同期", clickObj: "Stellarium で天体をクリックしてください", noName: "(名前なし)", selPos: "選んだ位置",
+    timeH: "時刻(テスト) — テスト中は GOTO と同期を止めます", now: "ただ今", p1: "+1 時間", p2: "+2 時間", tonight: "今夜", dial: "つまみ: ",
+    fovH: "写野枠(望遠鏡の位置に重ねる)", fOn: "枠を出す", fOff: "枠を消す", focal: "焦点距離", sensW: "センサー 横", sensH: "縦", rot: "回転",
+    range: "写る範囲 ", center: "画面を望遠鏡へ",
+    setH: "Stellarium の設定", infoL: "天体情報(左上)", iShort: "短い(標準)", iNone: "なし", iAll: "全部",
+    vEq: "赤道座標の線", vAz: "地平座標の線", vMer: "子午線", vLim: "子午線限界の線", show: "表示", hide: "なし", limTxt: "(西 {0}° ・ 東 {1}°)",
+    prepH: "Stellarium の準備", howto: "準備のしかた", copyAi: "AI に聞く文をコピー",
+    copyNote: "コピーできないときは、下の文を選んでコピーし、AI(Claude など)に貼り付けてください。",
+    foot: "基板(NS-5000Z)が正です。Stellarium の観測地と時刻は、基板に合わせて自動で直します。",
+    help: ["PC に Stellarium を入れます(stellarium.org、無料)。",
+      "Stellarium の設定(<code>F2</code>)→「プラグイン」→「リモートコントロール(Remote Control)」を選び、「起動時に読み込む」に印を付けて、Stellarium を再起動します。",
+      "同じ画面の「設定」で、「サーバーを有効にする」と「起動時に有効にする」に印、ポートは <code>8090</code>、パスワードは使いません。",
+      "Windows のファイアウォールの確認が出たら「許可」します。",
+      "Stellarium の入った PC のブラウザで、このアプリを開きます。基板がその PC を覚えて、15 秒ほどで Stellarium を見つけます。",
+      "左上の丸が緑になり、Stellarium に赤い望遠鏡の印が出たら準備完了です。"],
+    helpOn: "今は Stellarium({0})につながっています。", helpOff: "今は Stellarium が見つかっていません({0})。",
+    noBoard: "基板の状態を読めません", notConn: "Stellarium につながっていません", connecting: "つないでいます…",
+    simT: "テスト中 ", simSub: "GOTO と同期は止めています。「ただ今」で戻ります", nowT: "ただ今 ",
+    siteSame: "観測地は基板と同じ", siteFix: "観測地を基板に合わせています…", scope: "  望遠鏡 ",
+    mag: " 等", altSim: "テストの時刻の高度 ", alt: "高度 ", az: "  方位 ", below: "(地平線の下)", rise: "出", transit: "南中", set: "没",
+    simNo: "テスト中は GOTO・同期できません",
+    gotoOk: "GOTO 開始: ", gotoNg: "GOTO できません: ", gotoNgS: "GOTO できません",
+    syncQ: "望遠鏡が今 {0} を向いているとして、同期しますか?", syncOk: "同期しました: ", syncNg: "同期できません: ", syncRef: "座標を受け付けませんでした",
+    stopOk: "停止しました", stopNg: "停止できません: ", timeNg: "時刻を変えられません: ", fovNg: "枠を送れません: ", moveNg: "動かせません: ",
+    swNg: "切り替えられません: ", langTo: "日本語に切り替えています…", copied: "コピーしました。AI に貼り付けてください", copySel: "下の文を選んでコピーしてください",
+    timeout: "タイムアウト", h: "時間", m: "分",
+    cams: ["フルサイズ", "APS-C", "フォーサーズ", "1 型", "IMX585 など(1/1.2 型)", "自分で入れる"],
+    ipHere: "(この PC の IP アドレス)",
+    ai: ["Windows の PC で Stellarium(無料のプラネタリウムソフト)を使っています。",
+      "同じ LAN にある赤道儀の制御基板 NS-5000Z(ESP32)から、Stellarium の「リモートコントロール(Remote Control)」プラグインの HTTP(ポート 8090)につないで、星図に望遠鏡の位置を出したいです。",
+      "パスワードは使いません。初心者にも分かるように、次を順に教えてください。",
+      "1. リモートコントロールのプラグインを「起動時に読み込む」にする方法(Stellarium の再起動も含めて)",
+      "2. サーバーを有効にし、起動時にも自動で有効にして、ポートを 8090 にする方法",
+      "3. Windows のファイアウォールで Stellarium の受信を許可する方法",
+      "4. 同じ LAN のスマホやタブレットのブラウザから http://{0}:8090/api/main/status を開いて、つながったかを確かめる方法",
+      "5. PC の IP アドレスの調べ方",
+      "Stellarium の版は(ここに版を書く)、Windows は(10 または 11)です。"]
+  },
+  en: {
+    selH: "Selected object (click it in Stellarium)", sync: "Sync", clickObj: "Click an object in Stellarium", noName: "(no name)", selPos: "selected position",
+    timeH: "Time (test) — GOTO and Sync are off while testing", now: "Now", p1: "+1 hour", p2: "+2 hours", tonight: "Tonight", dial: "Dial: ",
+    fovH: "Field of view (around the telescope)", fOn: "Show frame", fOff: "Hide frame", focal: "Focal length", sensW: "Sensor width", sensH: "height", rot: "Rotation",
+    range: "Field ", center: "View to telescope",
+    setH: "Stellarium settings", infoL: "Object info (top left)", iShort: "Short (default)", iNone: "None", iAll: "All",
+    vEq: "Equatorial grid", vAz: "Azimuthal grid", vMer: "Meridian", vLim: "Meridian limits", show: "On", hide: "Off", limTxt: "(W {0}° · E {1}°)",
+    prepH: "Preparing Stellarium", howto: "How to set up", copyAi: "Copy a question for AI",
+    copyNote: "If copying does not work, select the text below, copy it and paste it into an AI (such as Claude).",
+    foot: "The board (NS-5000Z) is the master. Stellarium's location and time are set to match the board automatically.",
+    help: ["Install Stellarium on the PC (stellarium.org, free).",
+      "In Stellarium's configuration (<code>F2</code>) → Plugins → Remote Control, tick “Load at startup” and restart Stellarium.",
+      "In the same page, open “configure”: tick “Server enabled” and “Enable automatically on startup”, port <code>8090</code>, no password.",
+      "If Windows Firewall asks, click “Allow”.",
+      "Open this app in a browser on the PC that runs Stellarium. The board remembers that PC and finds Stellarium in about 15 seconds.",
+      "When the dot at the top left turns green and a red telescope mark appears in Stellarium, you are ready."],
+    helpOn: "Connected to Stellarium ({0}).", helpOff: "Stellarium not found yet ({0}).",
+    noBoard: "Cannot read the board", notConn: "Not connected to Stellarium", connecting: "Connecting…",
+    simT: "Testing ", simSub: "GOTO and Sync are off. Press “Now” to go back", nowT: "Now ",
+    siteSame: "Location matches the board", siteFix: "Setting the location to match the board…", scope: "  Telescope ",
+    mag: " mag", altSim: "Altitude at the test time ", alt: "Altitude ", az: "  Azimuth ", below: " (below the horizon)", rise: "Rise", transit: "Transit", set: "Set",
+    simNo: "GOTO and Sync are off while testing",
+    gotoOk: "GOTO: ", gotoNg: "Cannot GOTO: ", gotoNgS: "Cannot GOTO",
+    syncQ: "Sync, taking the telescope to be pointing at {0} now?", syncOk: "Synced: ", syncNg: "Cannot sync: ", syncRef: "The mount refused the coordinates",
+    stopOk: "Stopped", stopNg: "Cannot stop: ", timeNg: "Cannot change the time: ", fovNg: "Cannot send the frame: ", moveNg: "Cannot move: ",
+    swNg: "Cannot switch: ", langTo: "Switching to English…", copied: "Copied. Paste it into an AI", copySel: "Select the text below and copy it",
+    timeout: "Timed out", h: "h", m: "min",
+    cams: ["Full frame", "APS-C", "Four Thirds", "1-inch", "IMX585 etc. (1/1.2\")", "Custom"],
+    ipHere: "(this PC's IP address)",
+    ai: ["I use Stellarium (free planetarium software) on a Windows PC.",
+      "I want the NS-5000Z mount controller (ESP32) on the same LAN to connect to Stellarium's Remote Control plugin over HTTP (port 8090) and show the telescope position on the sky chart.",
+      "No password is used. Please explain the following step by step, for a beginner.",
+      "1. How to set the Remote Control plugin to load at startup (including restarting Stellarium)",
+      "2. How to enable the server, enable it automatically on startup, and set the port to 8090",
+      "3. How to allow Stellarium through Windows Firewall",
+      "4. How to check the connection by opening http://{0}:8090/api/main/status in a browser on a phone or tablet on the same LAN",
+      "5. How to find the PC's IP address",
+      "My Stellarium version is (write it here), and Windows is (10 or 11)."]
+  }
+};
+let lang = store.get("lang", (navigator.language || "").toLowerCase().startsWith("ja") ? "ja" : "en");
+if(!L[lang]) lang = "en";
+const t = (k, ...a) => { let s = (L[lang][k] ?? L.ja[k] ?? k); a.forEach((v, i) => s = String(s).replace("{" + i + "}", v)); return s; };
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  $("nightAt").title = t("tonight");
+  $("helpList").innerHTML = L[lang].help.map(x => "<li>" + x + "</li>").join("");
+  [...$("cam").options].forEach((o, i) => o.textContent = L[lang].cams[i]);
+  document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("sel", x.dataset.lang === lang));
+  $("tDialTxt").textContent = t("dial") + ofsText(+$("tDial").value);
+  if($("aiText").value) $("aiText").value = aiText();
+  fovUI(); drawView(); drawState(); drawSel();
+}
+
+let toastT;
+function toast(m, err){ const e = $("toast"); e.textContent = m; e.className = "show" + (err ? " err" : ""); clearTimeout(toastT); toastT = setTimeout(() => e.className = "", 3500); }
+
+async function api(path){
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 6000);
+  try{
+    const r = await fetch(API + path, {cache: "no-store", signal: ac.signal});
+    const txt = await r.text();
+    let j = null; try{ j = JSON.parse(txt); }catch(e){}
+    if(!r.ok) throw new Error((j && j.message) || "HTTP " + r.status);
+    return j || {};
+  }catch(e){ throw new Error(e.name === "AbortError" ? t("timeout") : e.message); }
+  finally{ clearTimeout(tm); }
+}
+const q = o => Object.entries(o).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+
+// ---- J2000 -> 今の座標(マウントは JNow) ----
+const jdNow = () => Date.now() / 86400000 + 2440587.5;
+const norm = a => { a %= 360; return a < 0 ? a + 360 : a; };
+function toNow(ra, dec, jd){
+  const T = (jd - 2451545) / 36525, s = 1 / 3600;
+  const ze = (2306.2181 * T + 0.30188 * T * T + 0.017998 * T * T * T) * s * D2R;
+  const z  = (2306.2181 * T + 1.09468 * T * T + 0.018203 * T * T * T) * s * D2R;
+  const th = (2004.3109 * T - 0.42665 * T * T - 0.041833 * T * T * T) * s * D2R;
+  const a = ra * D2R, d = dec * D2R;
+  const A = Math.cos(d) * Math.sin(a + ze);
+  const B = Math.cos(th) * Math.cos(d) * Math.cos(a + ze) - Math.sin(th) * Math.sin(d);
+  const C = Math.sin(th) * Math.cos(d) * Math.cos(a + ze) + Math.cos(th) * Math.sin(d);
+  return [norm((Math.atan2(A, B) + z) * R2D), Math.asin(C) * R2D];
+}
+function fmtHMS(h){ h = ((h % 24) + 24) % 24; let H_ = Math.floor(h), m = Math.floor((h - H_) * 60), s = Math.round(((h - H_) * 60 - m) * 60);
+  if(s === 60){ s = 0; m++; } if(m === 60){ m = 0; H_ = (H_ + 1) % 24; }
+  return String(H_).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0"); }
+function fmtDMS(d){ const sg = d < 0 ? "-" : "+"; d = Math.abs(d); let D_ = Math.floor(d), m = Math.floor((d - D_) * 60), s = Math.round(((d - D_) * 60 - m) * 60);
+  if(s === 60){ s = 0; m++; } if(m === 60){ m = 0; D_++; }
+  return sg + String(D_).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0"); }
+const hm = d => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+function ofsText(m){ if(!m) return t("now"); const s = m < 0 ? "-" : "+", a = Math.abs(m), h = Math.floor(a / 60), mm = a % 60;
+  return s + (h ? h + (lang === "ja" ? "" : " ") + t("h") : "") + (h && mm && lang !== "ja" ? " " : "") + (mm ? mm + (lang === "ja" ? "" : " ") + t("m") : ""); }
+
+// ---- Stellarium の画面の文字(枠 1 = お知らせ、2 = 警告。0 はテスト中の表示で基板が使う) ----
+const msgT = {};
+async function say(slot, text, color, size, sec){
+  try{ await api("/api/stel/msg?" + q({slot, text, color, size})); }catch(e){}
+  clearTimeout(msgT[slot]);
+  if(sec) msgT[slot] = setTimeout(() => api("/api/stel/msg?" + q({slot, text: ""})).catch(() => {}), sec * 1000);
+}
+const info = (s, sec) => say(1, s, "#66ccff", 22, sec || 10);
+const warn = (s, sec) => say(2, s, "#ff4040", 30, sec || 8);
+
+// ---- 状態 ----
+let st = null, sel = null, connected = false, polled = false;
+function drawState(){
+  const s = $("state");
+  if(!connected){ s.className = "state off"; $("stateTxt").textContent = polled ? t("notConn") : t("connecting"); $("stateSub").textContent = st ? (st.note || "") : (polled ? t("noBoard") : ""); return; }
+  if(st.sim){
+    s.className = "state sim";
+    const tx = st.ofs === 9999 ? t("tonight") + " " + $("nightAt").value : ofsText(st.ofs) + " (" + hm(new Date(Date.now() + st.ofs * 60000)) + ")";
+    $("stateTxt").textContent = t("simT") + tx; $("stateSub").textContent = t("simSub");
+  } else {
+    s.className = "state now"; $("stateTxt").textContent = t("nowT") + hm(new Date());
+    const same = st.site && st.stelSite && Math.abs(st.site[0] - st.stelSite[0]) < 0.03 && Math.abs(st.site[1] - st.stelSite[1]) < 0.03;
+    $("stateSub").textContent = (same ? t("siteSame") : t("siteFix")) + t("scope") + (st.ra || "—") + " " + (st.dec || "");
+  }
+}
+async function pollState(){
+  try{
+    const j = await api("/api/stel"); st = j.data || {}; connected = !!st.connected;
+    $("conn").textContent = "Stellarium: " + (connected ? st.ip : "—"); $("dot").className = "dot" + (connected ? " on" : "");
+    markTime(st.sim ? st.ofs : 0);
+    drawView();
+    if(st.info) document.querySelectorAll("[data-info]").forEach(b => b.classList.toggle("sel", ({ShortInfo:"short", None:"none", AllInfo:"all"})[st.info] === b.dataset.info));
+  }catch(e){ st = null; connected = false; $("dot").className = "dot"; }
+  polled = true; drawState(); drawSel();
+}
+function markTime(ofs){
+  $("tNow").classList.toggle("sel", !ofs);
+  document.querySelectorAll("[data-ofs]").forEach(b => b.classList.toggle("sel", +b.dataset.ofs === ofs));
+  $("tNight").classList.toggle("sel", ofs === 9999);
+}
+
+// ---- 選んだ天体 ----
+async function pollSel(){
+  if(!connected){ sel = null; drawSel(); return; }
+  try{ const j = await api("/api/stel/sel"); const d = j.data || {}; sel = d.selected ? d : null; if(st){ st.sim = d.sim; st.ofs = d.ofs; } }
+  catch(e){ sel = null; }
+  drawSel();
+}
+function drawSel(){
+  const sim = st && st.sim;
+  if(!sel){ $("oName").textContent = "—"; $("oSub").textContent = t("clickObj"); $("bGoto").disabled = $("bSync").disabled = true; return; }
+  const name = sel.name || sel.en || t("noName");
+  $("oName").textContent = name + (sel.en && sel.en !== sel.name ? "  " + sel.en : "");
+  const alt = +sel.altitude;
+  let s = (sel.type || "") + (sel.vmag != null && sel.vmag < 50 ? " · " + (+sel.vmag).toFixed(1) + t("mag") : "");
+  s += "<br>RA " + fmtHMS(sel.raJ2000 / 15) + "  Dec " + fmtDMS(sel.decJ2000) + " (J2000)";
+  s += "<br>" + (sim ? t("altSim") : t("alt")) + alt.toFixed(1) + "°" + t("az") + (+sel.azimuth).toFixed(1) + "°";
+  if(alt < 0) s += " <span class='bad'>" + t("below") + "</span>";
+  const rts = [[t("rise"), sel.rise], [t("transit"), sel.transit], [t("set"), sel.set]].filter(x => x[1]).map(x => x[0] + " " + x[1]).join("  ");
+  if(rts) s += "<br>" + rts;
+  if(sim) s += "<br><span class='warn'>" + t("simNo") + "</span>";
+  $("oSub").innerHTML = s;
+  const can = connected && !sim && alt >= 0;
+  $("bGoto").disabled = $("bSync").disabled = !can;
+}
+function target(){
+  if(!sel || (st && st.sim)) return null;
+  return toNow(+sel.raJ2000, +sel.decJ2000, jdNow());
+}
+$("bGoto").onclick = async () => {
+  const tg = target(); if(!tg) return;
+  const name = sel.name || sel.en || t("selPos");
+  try{ await api("/api/goto?" + q({ra: fmtHMS(tg[0] / 15), dec: fmtDMS(tg[1])})); toast(t("gotoOk") + name); info("GOTO: " + name, 20); }
+  catch(e){ toast(t("gotoNg") + e.message, true); warn(t("gotoNgS"), 8); }
+};
+$("bSync").onclick = async () => {
+  const tg = target(); if(!tg) return;
+  const name = sel.name || sel.en || t("selPos");
+  if(!confirm(t("syncQ", name))) return;
+  try{
+    const a = await api("/api/command?cmd=" + encodeURIComponent("Sr" + fmtHMS(tg[0] / 15)));
+    const b = await api("/api/command?cmd=" + encodeURIComponent("Sd" + fmtDMS(tg[1]).replace(":", "*")));
+    if(!/^1/.test(String(a.data ?? "")) || !/^1/.test(String(b.data ?? ""))) throw new Error(t("syncRef"));
+    await api("/api/command?cmd=CM"); toast(t("syncOk") + name); info(t("syncOk") + name, 8);
+  }catch(e){ toast(t("syncNg") + e.message, true); }
+};
+$("bStop").onclick = async () => {
+  try{ await api("/api/stop"); toast(t("stopOk")); warn(t("stopOk"), 6); }
+  catch(e){ toast(t("stopNg") + e.message, true); }
+};
+
+// ---- 時刻 ----
+async function setTime(params, label){
+  try{ await api("/api/stel/time?" + q(Object.assign({}, params, label ? {label} : {}))); }
+  catch(e){ toast(t("timeNg") + e.message, true); return; }
+  setTimeout(pollState, 300);
+}
+function goOfs(m){
+  $("tDial").value = Math.max(-120, Math.min(720, m)); $("tDialTxt").textContent = t("dial") + ofsText(m);
+  if(!m) return setTime({now: 1});
+  setTime({ofs: m}, t("simT") + ofsText(m) + " (" + hm(new Date(Date.now() + m * 60000)) + ")");
+}
+$("tNow").onclick = () => goOfs(0);
+document.querySelectorAll("[data-ofs]").forEach(b => b.onclick = () => goOfs(+b.dataset.ofs));
+$("tNight").onclick = () => {
+  const v = $("nightAt").value || "22:00"; store.set("night", v);
+  const [h, m] = v.split(":").map(Number), d = new Date(); d.setHours(h, m, 0, 0);
+  if(d.getTime() < Date.now() - 3600000) d.setDate(d.getDate() + 1);       // もう過ぎていれば明日の夜
+  const at = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + "T" + v;
+  setTime({at}, t("simT") + t("tonight") + " " + v);
+};
+let dialT;
+$("tDial").oninput = () => { const m = +$("tDial").value; $("tDialTxt").textContent = t("dial") + ofsText(m) + " (" + hm(new Date(Date.now() + m * 60000)) + ")"; clearTimeout(dialT); dialT = setTimeout(() => goOfs(m), 600); };
+
+// ---- 言語: アプリと Stellarium の両方(Stellarium は切り替えに数秒かかる) ----
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = async () => {
+  lang = b.dataset.lang; store.set("lang", lang); applyLang();
+  try{ await api("/api/stel/lang?lang=" + lang); toast(t("langTo")); }
+  catch(e){ toast(t("swNg") + e.message, true); }
+});
+
+// ---- 写野枠 ----
+const CAMS = [[36, 24], [23.5, 15.6], [17.3, 13], [13.2, 8.8], [11.2, 6.3], [0, 0]];
+const fov = store.get("fov", {cam: 0, fl: 500, sw: 22.3, sh: 14.9, rot: 0, on: false});
+CAMS.forEach((c, i) => { const o = document.createElement("option"); o.value = i; $("cam").appendChild(o); });
+function sensor(){ const c = CAMS[fov.cam] || CAMS[0]; return c[0] ? [c[0], c[1]] : [fov.sw, fov.sh]; }
+const fovDeg = s => 2 * Math.atan(s / 2 / fov.fl) * R2D;
+const dm = d => d >= 1 ? Math.floor(d) + "°" + String(Math.round((d % 1) * 60)).padStart(2, "0") + "′" : Math.round(d * 60) + "′";
+function fovUI(){
+  $("cam").value = fov.cam; $("fl").value = fov.fl; $("sw").value = fov.sw; $("sh").value = fov.sh; $("rot").value = fov.rot;
+  $("rotTxt").textContent = fov.rot + "°"; $("customRow").style.display = CAMS[fov.cam][0] ? "none" : "flex";
+  $("fOn").textContent = fov.on ? t("fOff") : t("fOn"); $("fOn").classList.toggle("sel", fov.on);
+  const [w, h] = sensor(); $("fovTxt").textContent = t("range") + dm(fovDeg(w)) + " × " + dm(fovDeg(h));
+}
+let fovT;
+function fovSend(){
+  store.set("fov", fov); fovUI(); clearTimeout(fovT);
+  fovT = setTimeout(async () => {
+    const [w, h] = sensor();
+    try{ await api("/api/stel/fov?" + q({on: fov.on ? 1 : 0, w: fovDeg(w).toFixed(4), h: fovDeg(h).toFixed(4), rot: fov.rot})); }
+    catch(e){ toast(t("fovNg") + e.message, true); }
+  }, 500);
+}
+$("fOn").onclick = () => { fov.on = !fov.on; fovSend(); };
+$("cam").onchange = () => { fov.cam = +$("cam").value; fovSend(); };
+$("fl").onchange = () => { const v = +$("fl").value; if(v >= 10) { fov.fl = v; fovSend(); } };
+$("sw").onchange = () => { fov.sw = +$("sw").value || fov.sw; fovSend(); };
+$("sh").onchange = () => { fov.sh = +$("sh").value || fov.sh; fovSend(); };
+$("rot").oninput = () => { fov.rot = +$("rot").value; fovSend(); };
+$("bCenter").onclick = async () => { try{ await api("/api/stel/center"); }catch(e){ toast(t("moveNg") + e.message, true); } };
+
+// ---- 線の表示(基板が覚えていない間 = -1 は「—」) ----
+function drawView(){
+  const v = (st && st.view) || {};
+  document.querySelectorAll("[data-view]").forEach(b => {
+    const k = b.dataset.view, x = v[k], on = x === true || x === 1;
+    b.textContent = (x === -1 || x === undefined) ? "—" : on ? t("show") : t("hide"); b.classList.toggle("on", on);
+  });
+  $("limRow").style.display = st && st.mount ? "none" : "";      // 0 か無し = ドイツ式
+  $("limTxt").textContent = st && st.limW != null && !isNaN(st.limW) ? t("limTxt", (+st.limW).toFixed(1), (+st.limE).toFixed(1)) : "";
+}
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = async () => {
+  const k = b.dataset.view, v = (st && st.view) || {}, on = v[k] === true || v[k] === 1;
+  try{ const j = await api("/api/stel/view?" + k + "=" + (on ? 0 : 1)); if(st) st.view = j.data || st.view; drawView(); }
+  catch(e){ toast(t("swNg") + e.message, true); }
+});
+
+// ---- 準備のしかた・AI に聞く文 ----
+$("bHelp").onclick = () => {
+  const h = $("help"); h.style.display = h.style.display === "none" ? "block" : "none";
+  $("helpSt").textContent = connected ? t("helpOn", st.ip) : t("helpOff", (st && st.note) || t("noBoard"));
+};
+function aiText(){
+  const ip = st && (st.ip || (st.candidates && st.candidates[0])) || t("ipHere");
+  return L[lang].ai.map(x => x.replace("{0}", ip)).join("\n");
+}
+$("bCopy").onclick = () => {
+  const e = $("aiText"); e.value = aiText(); $("copyBox").style.display = "block";
+  e.focus(); e.select(); let ok = false;
+  try{ ok = document.execCommand("copy"); }catch(x){}
+  if(!ok && navigator.clipboard) navigator.clipboard.writeText(e.value).then(() => toast(t("copied")), () => {});
+  toast(ok ? t("copied") : t("copySel"), !ok);
+};
+
+// ---- 左上の情報 ----
+document.querySelectorAll("[data-info]").forEach(b => b.onclick = async () => {
+  try{ await api("/api/stel/info?mode=" + b.dataset.info); document.querySelectorAll("[data-info]").forEach(x => x.classList.toggle("sel", x === b)); }
+  catch(e){ toast(t("swNg") + e.message, true); }
+});
+
+// ---- ゆっくり更新(画面が隠れている間は止める) ----
+$("nightAt").value = store.get("night", "22:00");
+$("ver").textContent = "v" + VERSION;
+applyLang(); fovSend();
+let nState = 0;
+async function tick(){
+  if(!document.hidden){ if(nState++ % 5 === 0) await pollState(); if(nState % 3 === 0) await pollSel(); else drawState(); }
+  setTimeout(tick, 1000);
+}
+tick();
+</script>
+</body>
+</html>

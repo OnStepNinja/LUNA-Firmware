@@ -134,6 +134,18 @@
    "tab": {
     "en": "LUNA Base"
    }
+  },
+  "btserial": {
+   "name": {
+    "en": "Bluetooth adapter board (a second ESP32)"
+   },
+   "note": {
+    "en": "For the adapter board only. Do not install it on a mount controller (NS-4000 or NS-5000)"
+   },
+   "warn": true,
+   "tab": {
+    "en": "Bluetooth"
+   }
   }
  },
  "apps": [
