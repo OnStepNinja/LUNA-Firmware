@@ -1,0 +1,132 @@
+NS-4000 / NS-5000X / NS-5000Z comparison
+
+Versions in LUNA Store on 2026-12-27. All three run on the same board (ESP32); you change the firmware to switch.
+The table is shown as a picture above this text. The same content follows as text.
+
+== Which one to choose
+
+Good for
+  NS-4000  : Fork and alt-az mounts, and alignment on several stars
+  NS-5000X : Users of NS-5000 speed tables
+  NS-5000Z : German equatorial and fork mounts, simple settings, and Stellarium users
+
+Based on
+  NS-4000  : OnStep 4.24j
+  NS-5000X : NS-5000 (own development)
+  NS-5000Z : Improved NS-5000X (own development)
+
+== Mounts and boards
+
+Mount types
+  NS-4000  : German equatorial, fork, alt-az (one firmware for each)
+  NS-5000X : German equatorial, fork (chosen in the settings)
+  NS-5000Z : German equatorial, fork (one firmware for each; fork not yet tested with motors). Alt-az is planned
+
+ESP32-S3 board
+  NS-4000  : Yes (German equatorial only, 1.2.26)
+  NS-5000X : No
+  NS-5000Z : No (not tested yet)
+
+Language
+  NS-4000  : English, Japanese
+  NS-5000X : Japanese only (not in the English LUNA Store)
+  NS-5000Z : English, Japanese
+
+== Moving the mount
+
+GOTO, sync, tracking
+  NS-4000  : Yes
+  NS-5000X : Yes
+  NS-5000Z : Yes
+
+Meridian flip (German equatorial), park, home
+  NS-4000  : Yes
+  NS-5000X : Yes
+  NS-5000Z : Yes
+
+How the GOTO speed is set
+  NS-4000  : Degrees per second (same for both axes)
+  NS-5000X : Speed table number (1 to 50)
+  NS-5000Z : Directly in pps, separately for RA and Dec
+
+Highest speed
+  NS-4000  : 45,000 pps
+  NS-5000X : Depends on the table
+  NS-5000Z : 45,000 pps
+
+Fine adjustment of the sidereal rate
+  NS-4000  : Steps of 0.02 Hz
+  NS-5000X : With the speed table
+  NS-5000Z : In ppm
+
+Star alignment
+  NS-4000  : Up to 9 stars
+  NS-5000X : 1 star (sync)
+  NS-5000Z : 1 star (sync)
+
+Setting the time
+  NS-4000  : Sent from an app or software
+  NS-5000X : Automatic from the Internet
+  NS-5000Z : Automatic from the Internet
+
+Autoguiding
+  NS-4000  : Yes
+  NS-5000X : Yes
+  NS-5000Z : Yes
+
+== Connections
+
+ASCOM (OnStep driver), Alpaca
+  NS-4000  : Yes
+  NS-5000X : Yes (set its name mode to OnStep)
+  NS-5000Z : Yes
+
+Star chart app (browser)
+  NS-4000  : Yes
+  NS-5000X : Yes
+  NS-5000Z : Yes
+
+Connects as a STAR BOOK TEN (SkySafari, StellaNavigator 11)
+  NS-4000  : No
+  NS-5000X : Yes
+  NS-5000Z : Yes
+
+Stellarium (StellaDesk)
+  NS-4000  : No
+  NS-5000X : No
+  NS-5000Z : Yes
+
+Serial 2, Bluetooth adapter
+  NS-4000  : Yes
+  NS-5000X : No
+  NS-5000Z : Yes
+
+Wireless handbox
+  NS-4000  : Yes
+  NS-5000X : Yes
+  NS-5000Z : Yes
+
+Wired handbox
+  NS-4000  : Yes
+  NS-5000X : Partly (directions only, at the slow guide speed; SEL does not work)
+  NS-5000Z : Yes
+
+Camera shutter output
+  NS-4000  : Yes
+  NS-5000X : No
+  NS-5000Z : No
+
+== Other
+
+License
+  NS-4000  : GPL v3 (source published)
+  NS-5000X : PolyForm Noncommercial (free for personal, non-commercial use)
+  NS-5000Z : PolyForm Noncommercial (free for personal, non-commercial use)
+
+== Notes
+- All of them are test distributions.
+- Settings are not taken over between the NS-4000 and the NS-5000X / NS-5000Z. Write down the steps per revolution, speeds and directions before you change.
+- From the NS-5000X to the NS-5000Z, the steps per revolution, directions, acceleration and backlash are taken over.
+- The Bluetooth adapter was tested with the NS-5000Z. The NS-4000 uses the same pins and speed, but the combination has not been tested.
+
+LUNA Project: https://github.com/OnStepNinja
