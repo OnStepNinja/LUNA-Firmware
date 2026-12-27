@@ -756,6 +756,31 @@
  "data": [
   {
    "group": "OnStep",
+   "date": "2026-12-27",
+   "name": "ns_comparison_en.txt",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/data/en/ns_comparison_en.txt",
+   "size": 3398,
+   "sha256": "6248f4e275029416e430be9609f67abae8fd0b1a3ee2a8137d9b8395342ae240",
+   "type": "text",
+   "title": {
+    "en": "NS-4000 / NS-5000X / NS-5000Z comparison (which one to choose)"
+   },
+   "category": {
+    "en": "Documents"
+   },
+   "license": "Freeware (apps/common/LICENSE)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/images/en/ns_comparison_en.png",
+     "caption": {
+      "en": "Comparison of the three firmwares (2026-12-27)"
+     }
+    }
+   ]
+  },
+  {
+   "group": "OnStep",
    "date": "2026-10-28",
    "name": "onstep_basic_commands_en.txt",
    "lang": "en",
