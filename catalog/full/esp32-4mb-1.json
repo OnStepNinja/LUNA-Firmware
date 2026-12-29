@@ -905,11 +905,22 @@
  ],
  "news": [
   {
+   "date": "2026-12-29",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "A prototype of the NS-5000Z 0.24 for ESP32-S3 (German equatorial and fork) and StellaDesk are out (test distribution)"
+   },
+   "body": {
+    "en": "This is a prototype of the NS-5000Z for ESP32-S3. It was tried on the same camera board as the Alpaca camera \"LUNA Camera S3\" (Freenove ESP32-S3 WROOM CAM, N16R8), and it works. When you use this board, always remove the camera and the SD card. Choose German equatorial or fork to match your mount. The pins are the same as the NS-4000 for ESP32-S3. The Japanese version was tested on the board alone, not yet with motors, so please start without the telescope and at a low speed. Settings of the NS-4000 are not taken over; write them down first. Use Star chart 0.9.4. StellaDesk makes Stellarium, the free planetarium program for PCs, the sky chart of the NS-5000Z. Feedback is welcome on the Q&A board."
+   }
+  },
+  {
    "date": "2026-12-27",
    "level": "info",
    "product": "*",
    "title": {
-    "en": "NS-5000Z 0.23 for fork mounts is out (test distribution)"
+    "en": "NS-5000Z 0.23 for fork mounts (ESP32) is out (test distribution)"
    },
    "body": {
     "en": "\"DOG NS-5000Z Fork 0.23\" for equatorial fork mounts is out. It goes straight to the target across the meridian without a flip, and keeps tracking. It was tested on the board alone, not yet with motors or on a fork mount, so please start without the telescope and at a low speed. Settings of the NS-4000 are not taken over; write them down first. For a German equatorial mount, install \"DOG NS-5000Z\". A comparison of the NS-4000, NS-5000X and NS-5000Z is under \"Documents\". Feedback is welcome on the Q&A board."
@@ -920,7 +931,7 @@
    "level": "info",
    "product": "*",
    "title": {
-    "en": "NS-5000Z 0.23 (German equatorial), StellaDesk and a Bluetooth adapter are out (test distribution)"
+    "en": "NS-5000Z 0.23 for ESP32 (German equatorial), StellaDesk and a Bluetooth adapter are out (test distribution)"
    },
    "body": {
     "en": "(1) DOG NS-5000Z 0.23: SEL and the direction buttons of the wired handbox now work, and Serial 2 was added. Settings of the NS-4000 are not taken over, so write them down before you change. (2) StellaDesk: makes Stellarium, the free planetarium program on your PC, the sky chart of the NS-5000Z. (3) LUNA BT Serial: turns a second ESP32 into an adapter between the Bluetooth of a PC and Serial 2. Wiring and instructions are under each item in LUNA Store. Feedback is welcome on the Q&A board."

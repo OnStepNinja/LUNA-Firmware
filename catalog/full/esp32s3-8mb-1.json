@@ -66,6 +66,66 @@
    }
   },
   {
+   "product": "NS-5000Z",
+   "mark": "DOG NS-5000Z Ver",
+   "name": "DOG NS-5000Z",
+   "version": "0.24",
+   "date": "2026-12-29",
+   "layout": "esp32s3-8mb-1",
+   "chip": "esp32s3",
+   "status": "test",
+   "license": "PolyForm Noncommercial",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/NS5000Z_s3_v0.24_en.bin",
+   "size": 1284256,
+   "sha256": "e8d4066ec5c6f703a48f3ca8379c358dfd1ef80512183eaadfa0a8b1651f5019",
+   "title": {
+    "en": "Prototype (test distribution). Firmware for German equatorial mounts on ESP32-S3"
+   },
+   "changes": {
+    "en": "This is a prototype. It was tried on the same ESP32-S3 camera board as the Alpaca camera \"LUNA Camera S3\" (Freenove ESP32-S3 WROOM CAM, N16R8), and it works. Always remove the camera and the SD card: they share the pins, and the mount can start to move by itself. The pins are the same as the NS-4000 for ESP32-S3 and differ from the ESP32 version. The Japanese version was tested on the board alone, not yet with motors. NS-4000 settings are not taken over: write them down first, and set the steps per revolution, speeds and directions before you move the motors. Pins and settings are in the text below"
+   },
+   "readme": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/docs/ns5000z/ns5000z_s3_en.txt",
+   "hw": "ns4000",
+   "color": "pink",
+   "variant": {
+    "en": "German equatorial"
+   },
+   "category": {
+    "en": "NS-4000/5000"
+   }
+  },
+  {
+   "product": "NS-5000Z-FORK",
+   "mark": "DOG NS-5000Z Fork Ver",
+   "name": "DOG NS-5000Z Fork",
+   "version": "0.24",
+   "date": "2026-12-29",
+   "layout": "esp32s3-8mb-1",
+   "chip": "esp32s3",
+   "status": "test",
+   "license": "PolyForm Noncommercial",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/bin/NS5000Z_s3_v0.24_en_fork.bin",
+   "size": 1282864,
+   "sha256": "3b4179e400ddd8a843640e066c38ce5a087a90d6794d90de26e35a9e1eb99646",
+   "title": {
+    "en": "Prototype (test distribution). Firmware for equatorial fork mounts on ESP32-S3"
+   },
+   "changes": {
+    "en": "This is a prototype. It was tried on the same ESP32-S3 camera board as the Alpaca camera \"LUNA Camera S3\" (Freenove ESP32-S3 WROOM CAM, N16R8), and it works. Always remove the camera and the SD card: they share the pins, and the mount can start to move by itself. It goes straight to the target across the meridian without a flip. The pins are the same as the NS-4000 for ESP32-S3 and differ from the ESP32 version. The Japanese version was tested on the board alone, not yet with motors. NS-4000 settings are not taken over: write them down first, and set the steps per revolution, speeds and directions before you move the motors. Pins and settings are in the text below"
+   },
+   "readme": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/docs/ns5000z/ns5000z_s3_fork_en.txt",
+   "hw": "ns4000",
+   "color": "teal",
+   "variant": {
+    "en": "Fork"
+   },
+   "category": {
+    "en": "NS-4000/5000"
+   }
+  },
+  {
    "product": "LUNA-CAMERA-S3",
    "mark": "LUNA Camera S3 v",
    "name": "LUNA Camera S3",
@@ -170,6 +230,27 @@
    }
   },
   {
+   "product": "NS-5000Z",
+   "name": "stelladesk.html",
+   "version": "0.2.1",
+   "date": "2026-12-26",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/apps/common/0.2.1/stelladesk.html",
+   "size": 33662,
+   "sha256": "08fd0f0121e56042842a14fc834296b1440595e918a6059dc99e94f9ef7c3acf",
+   "title": {
+    "en": "StellaDesk: Stellarium on your PC as the sky chart of the NS-5000Z"
+   },
+   "category": {
+    "en": "Star chart"
+   },
+   "license": "Freeware (see the text below)",
+   "changes": {
+    "en": "Test distribution. Only for the NS-5000Z (v0.20 or later). Stellarium is a free planetarium program used all over the world (stellarium.org). StellaDesk shows the telescope position in Stellarium, and lets you GOTO or sync to the object you selected there. It also has a time rehearsal, a camera frame and the meridian limit lines. How to prepare Stellarium (the Remote Control plugin) and how to use it are in the text below. English and Japanese"
+   },
+   "readme": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/docs/stelladesk/stelladesk_en.txt"
+  },
+  {
    "product": "NS-4000 / NS-5000X",
    "name": "starchart_en_data.js",
    "version": "0.9.1",
@@ -192,6 +273,39 @@
  ],
  "data": [],
  "news": [
+  {
+   "date": "2026-12-29",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "A prototype of the NS-5000Z 0.24 for ESP32-S3 (German equatorial and fork) and StellaDesk are out (test distribution)"
+   },
+   "body": {
+    "en": "This is a prototype of the NS-5000Z for ESP32-S3. It was tried on the same camera board as the Alpaca camera \"LUNA Camera S3\" (Freenove ESP32-S3 WROOM CAM, N16R8), and it works. When you use this board, always remove the camera and the SD card. Choose German equatorial or fork to match your mount. The pins are the same as the NS-4000 for ESP32-S3. The Japanese version was tested on the board alone, not yet with motors, so please start without the telescope and at a low speed. Settings of the NS-4000 are not taken over; write them down first. Use Star chart 0.9.4. StellaDesk makes Stellarium, the free planetarium program for PCs, the sky chart of the NS-5000Z. Feedback is welcome on the Q&A board."
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "NS-5000Z 0.23 for fork mounts (ESP32) is out (test distribution)"
+   },
+   "body": {
+    "en": "\"DOG NS-5000Z Fork 0.23\" for equatorial fork mounts is out. It goes straight to the target across the meridian without a flip, and keeps tracking. It was tested on the board alone, not yet with motors or on a fork mount, so please start without the telescope and at a low speed. Settings of the NS-4000 are not taken over; write them down first. For a German equatorial mount, install \"DOG NS-5000Z\". A comparison of the NS-4000, NS-5000X and NS-5000Z is under \"Documents\". Feedback is welcome on the Q&A board."
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "NS-5000Z 0.23 for ESP32 (German equatorial), StellaDesk and a Bluetooth adapter are out (test distribution)"
+   },
+   "body": {
+    "en": "(1) DOG NS-5000Z 0.23: SEL and the direction buttons of the wired handbox now work, and Serial 2 was added. Settings of the NS-4000 are not taken over, so write them down before you change. (2) StellaDesk: makes Stellarium, the free planetarium program on your PC, the sky chart of the NS-5000Z. (3) LUNA BT Serial: turns a second ESP32 into an adapter between the Bluetooth of a PC and Serial 2. Wiring and instructions are under each item in LUNA Store. Feedback is welcome on the Q&A board."
+   }
+  },
   {
    "date": "2026-12-14",
    "level": "info",

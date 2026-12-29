@@ -1,0 +1,89 @@
+DOG NS-5000Z Fork for ESP32-S3  v0.24 (prototype, test distribution)
+
+Mount firmware, the successor of the NS-5000. It runs on ESP32-S3 boards with 8MB or 16MB flash and 8MB PSRAM (N8R8, N16R8 and similar). The pins are the same as the NS-4000 for ESP32-S3. This firmware is only for equatorial fork mounts. For a German equatorial mount, install "DOG NS-5000Z". It does not work on an alt-azimuth mount.
+Software on a PC or phone sees it as OnStep, so programs made for OnStep work as they are.
+
+* This is a prototype
+- It was tried on the same ESP32-S3 camera board as the Alpaca camera "LUNA Camera S3" (Freenove ESP32-S3 WROOM CAM, N16R8), and it works
+- When you use this board, always remove the camera and the SD card. They share the pins, so one board cannot be the mount controller and the camera at the same time
+- There is no dedicated board yet. The pins and functions may change
+
+* When you change from the NS-4000
+The settings of the NS-4000 (steps per revolution, directions, speeds and so on) are NOT taken over. Write them down before you change.
+After the change, do not move the motors until you have finished "First settings" below. With wrong settings the mount moves at the wrong speed or in the wrong direction.
+(The German equatorial and fork versions of the NS-5000Z share the same settings. Only the park position is cleared when you change between them, so set it again)
+
+== What it does
+- GOTO, sync, tracking (sidereal, solar, lunar), park, home, autoguiding
+- GOTO speed set in pps (pulses per second), separately for RA and Dec, up to 45,000 pps
+- Fine adjustment of the sidereal rate in ppm
+- Handbox: wired and wireless (BLE). The SEL button changes fast > medium (20x) > slow (8x) > guide (0.5x)
+- Serial 2: for the Bluetooth adapter "LUNA BT Serial" and others
+- StellaDesk: makes Stellarium on your PC the sky chart of this mount
+
+== Software that connects
+| Software | How |
+|---|---|
+| Star chart (LUNA Store app) | browser |
+| StellaDesk + Stellarium (LUNA Store app) | browser |
+| OnStep ASCOM driver, On-Cue | Wi-Fi (port 9999), USB serial, Serial 2 |
+| NINA and other ASCOM / Alpaca software | ASCOM driver or Alpaca |
+| SkySafari | Wi-Fi (as a STAR BOOK TEN) |
+
+== How it moves on a fork mount (differences from the German equatorial firmware)
+- A GOTO across the meridian does not flip. It goes straight to the target, without returning to the pole
+- Tracking continues across the meridian, without a stop or a flip
+- Home position: the fork at the meridian (hour angle 0), declination at the pole
+- The hour angle range is +/-180 degrees. A GOTO can also pass below the celestial pole, so watch out for cable wrap
+- The firmware does not know whether the telescope can hit the fork or the base
+
+== Pins (for ESP32-S3; different from the ESP32 version on the NS-4000 board)
+| ESP32-S3 | Signal | Use |
+|---|---|---|
+| GPIO21 | RA_PLS | RA motor step pulse |
+| GPIO8 | RA_DIR | RA motor direction |
+| GPIO7 | RA_CD | RA current down (H: reduced, L: full current) |
+| GPIO47 | DEC_PLS | Dec motor step pulse |
+| GPIO10 | DEC_DIR | Dec motor direction |
+| GPIO6 | DEC_CD | Dec current down (H: reduced, L: full current) |
+| GPIO39 / GPIO42 | RR / RL | handbox west / east |
+| GPIO40 / GPIO41 | DD / DU | handbox south / north |
+| GPIO18 | SEL | handbox speed button |
+| GPIO16 / GPIO17 | RXD2 / TXD2 | Serial 2 (receive / transmit, 9600 bps) |
+| GPIO2 | TLED | status LED (lit when H: GPIO, resistor, LED, GND) |
+| GPIO4 | BEEP | piezo buzzer |
+
+- The serial port (9600 bps) is the USB connector marked "UART" or "COM" on the board
+- All signals are 3.3V. Do not connect 5V or RS232C signals directly
+- The handbox inputs and SEL are "pressed" when connected to GND. They have internal pull-ups, so leave them open if you do not use them
+- Always remove the camera and the SD card. On boards with a camera (ESP32-S3 CAM and similar) they share these pins. With the camera attached, SEL can be pressed by itself and tracking can start
+- Leave GPIO5 and GPIO11-14 unconnected
+- Do not hold SEL while switching on
+- The pins may change, so do not manufacture a board from them yet
+- The motor drivers and their power supply are needed separately
+
+== First settings
+1. Start without the motors connected and open http://(board address)/ns5000z in a browser
+2. Enter "Steps per revolution" for RA and Dec, in hexadecimal
+   - It is the "steps per degree" of the NS-4000 multiplied by 360. Example: 4,608 x 360 = 1,658,880 = 195000 in hexadecimal
+3. Enter "GOTO max speed" in pps. Start low
+   - speed (degrees per second) x steps per degree = pps. Example: 0.75 x 4,608 = 3,456 pps
+4. Enter "Acceleration" and "Backlash" and press "Save"
+5. Switch the power off and set the fork to the meridian and declination to the pole. Connect the motors without the telescope, switch the power on and check north, south, east and west at a low speed. If an axis moves the wrong way, change "Reverse direction"
+6. Move to both the east and the west and check that no cable is pulled
+7. Put the telescope on. With the power off, move the mount by hand and check that the telescope does not hit the fork or the base at low declinations and near the pole. Return the mount to the home position before you switch the power on
+
+== Starting
+- Switch the power on with the mount in the home position (fork at the meridian, declination at the pole). Tracking is off
+- The time is set automatically if the board can reach the Internet. The first location is Tokyo; set your own from the star chart or other software
+
+== Notes
+- This is a test distribution of a prototype. The Japanese version was tested on an ESP32-S3 board alone (GOTO without a flip, STOP, tracking, sync, home, park, power cycle, wireless handbox, star chart, StellaDesk)
+- Not tested yet: motors, the wired handbox, Serial 2 and this English version (the Japanese version was tested)
+- Stay near the mount while it moves and be ready to switch the power off
+- The Wi-Fi of the board, "NS5000Z-xxxx", has no password
+
+== License
+- PolyForm Noncommercial (free for personal, non-commercial use). Provided as is, without warranty
+
+LUNA Project: https://github.com/OnStepNinja
