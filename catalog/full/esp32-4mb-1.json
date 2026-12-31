@@ -486,6 +486,26 @@
  },
  "apps": [
   {
+   "product": "NS-4000 / NS-5000X / NS-5000Z",
+   "name": "starchart_en.html",
+   "version": "0.9.5",
+   "date": "2026-12-31",
+   "lang": "en",
+   "url": "https://raw.githubusercontent.com/OnStepNinja/LUNA-Firmware/main/apps/common/0.9.5/starchart_en.html",
+   "size": 110238,
+   "sha256": "3bc48b6136aec4adef924e4027406d031dd9604d30315215adcc22f8d593817b",
+   "title": {
+    "en": "Star chart (English)"
+   },
+   "category": {
+    "en": "Star chart"
+   },
+   "license": "Freeware (apps/common/LICENSE)",
+   "changes": {
+    "en": "Needs 2 files: this one and \"Star chart data\". Download both. New in 0.9.5: the coordinate view is fixed. In the horizontal view (zenith up) the grid is now altitude / azimuth (purple), and east and west are no longer mirrored. The button shows the current view (EQ or ALT AZ). GOTO and Align work as in 0.9.4. If you already have 0.9.4, download only this file; the data file stays the same. If the old screen still appears, reload the page in your browser"
+   }
+  },
+  {
    "product": "NS-4000 / NS-5000X",
    "name": "starchart_en.html",
    "version": "0.9.2",
@@ -905,6 +925,17 @@
  ],
  "news": [
   {
+   "date": "2026-12-31",
+   "level": "info",
+   "product": "*",
+   "title": {
+    "en": "Star chart 0.9.5 is out (horizontal view fixed)"
+   },
+   "body": {
+    "en": "In the horizontal view (zenith up) of the star chart, east and west were mirrored and the grid still showed RA / Dec. Version 0.9.5 fixes this and draws altitude / azimuth lines (purple). The button shows the current view, EQ or ALT AZ. GOTO and Align work as before. If you have 0.9.4, download only the star chart; the data file stays the same."
+   }
+  },
+  {
    "date": "2026-12-29",
    "level": "info",
    "product": "*",
@@ -912,7 +943,7 @@
     "en": "A prototype of the NS-5000Z 0.24 for ESP32-S3 (German equatorial and fork) and StellaDesk are out (test distribution)"
    },
    "body": {
-    "en": "This is a prototype of the NS-5000Z for ESP32-S3. It was tried on the same camera board as the Alpaca camera \"LUNA Camera S3\" (Freenove ESP32-S3 WROOM CAM, N16R8), and it works. When you use this board, always remove the camera and the SD card. Choose German equatorial or fork to match your mount. The pins are the same as the NS-4000 for ESP32-S3. The Japanese version was tested on the board alone, not yet with motors, so please start without the telescope and at a low speed. Settings of the NS-4000 are not taken over; write them down first. Use Star chart 0.9.4. StellaDesk makes Stellarium, the free planetarium program for PCs, the sky chart of the NS-5000Z. Feedback is welcome on the Q&A board."
+    "en": "This is a prototype of the NS-5000Z for ESP32-S3. It was tried on the same camera board as the Alpaca camera \"LUNA Camera S3\" (Freenove ESP32-S3 WROOM CAM, N16R8), and it works. When you use this board, always remove the camera and the SD card. Choose German equatorial or fork to match your mount. The pins are the same as the NS-4000 for ESP32-S3. The Japanese version was tested on the board alone, not yet with motors, so please start without the telescope and at a low speed. Settings of the NS-4000 are not taken over; write them down first. Use Star chart 0.9.4 or later. StellaDesk makes Stellarium, the free planetarium program for PCs, the sky chart of the NS-5000Z. Feedback is welcome on the Q&A board."
    }
   },
   {
