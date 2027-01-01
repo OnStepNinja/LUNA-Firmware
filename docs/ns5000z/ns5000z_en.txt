@@ -1,4 +1,4 @@
-DOG NS-5000Z  v0.23 for German equatorial mounts (test distribution)
+DOG NS-5000Z  v0.25 for German equatorial mounts (test distribution)
 
 Mount firmware, the successor of the NS-5000. It runs on the same board as the NS-4000. This firmware is only for German equatorial mounts (GEM).
 Software on a PC or phone sees it as OnStep, so programs made for OnStep work as they are.
@@ -23,9 +23,15 @@ After the change, do not move the motors until you have finished "First settings
 | StellaDesk + Stellarium (LUNA Store app) | browser |
 | OnStep ASCOM driver, On-Cue | Wi-Fi (port 9999), USB serial, Serial 2 |
 | NINA and other ASCOM / Alpaca software | ASCOM driver or Alpaca |
+| KStars / Ekos and other INDI software | INDI driver "LX200 OnStep" over Wi-Fi (port 9999). You need your own INDI server |
 | SkySafari | Wi-Fi (as a STAR BOOK TEN) |
 
-== Changes from 0.14
+== Changes in 0.25
+- With INDI (KStars / Ekos and others, driver "LX200 OnStep"), the buttons no longer react late and the temperature warnings are gone
+- There is no weather sensor: questions about temperature, pressure and humidity get fixed values (10 C, 1010 hPa, 50%). They are not real measurements
+- Everything else works as in 0.23, and your settings are kept
+
+== Changes from 0.14 to 0.23
 - The direction buttons and SEL of the wired handbox now work (in 0.14, SEL did nothing and the direction buttons moved only at the slow guide speed)
 - Serial 2 added
 - The telescope position is shown in Stellarium, and its location and time follow the mount (used by StellaDesk)

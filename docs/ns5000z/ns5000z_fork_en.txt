@@ -1,4 +1,4 @@
-DOG NS-5000Z Fork  v0.23 (test distribution)
+DOG NS-5000Z Fork  v0.25 (test distribution)
 
 Mount firmware, the successor of the NS-5000. It runs on the same board as the NS-4000. This firmware is only for equatorial fork mounts. For a German equatorial mount, install "DOG NS-5000Z". It does not work on an alt-azimuth mount.
 Software on a PC or phone sees it as OnStep, so programs made for OnStep work as they are.
@@ -23,6 +23,7 @@ After the change, do not move the motors until you have finished "First settings
 | StellaDesk + Stellarium (LUNA Store app) | browser |
 | OnStep ASCOM driver, On-Cue | Wi-Fi (port 9999), USB serial, Serial 2 |
 | NINA and other ASCOM / Alpaca software | ASCOM driver or Alpaca |
+| KStars / Ekos and other INDI software | INDI driver "LX200 OnStep" over Wi-Fi (port 9999). You need your own INDI server |
 | SkySafari | Wi-Fi (as a STAR BOOK TEN) |
 
 == How it moves on a fork mount (differences from the German equatorial firmware)
@@ -31,6 +32,11 @@ After the change, do not move the motors until you have finished "First settings
 - Home position: the fork at the meridian (hour angle 0), declination at the pole
 - The hour angle range is +/-180 degrees. A GOTO can also pass below the celestial pole, so watch out for cable wrap
 - The firmware does not know whether the telescope can hit the fork or the base
+
+== Changes in 0.25
+- With INDI (KStars / Ekos and others, driver "LX200 OnStep"), the buttons no longer react late and the temperature warnings are gone
+- There is no weather sensor: questions about temperature, pressure and humidity get fixed values (10 C, 1010 hPa, 50%). They are not real measurements
+- Everything else works as in 0.23, and your settings are kept
 
 == Pins (the same as the NS-4000 board; the circuit diagram is shown above this text)
 | ESP32 | Signal | Use |

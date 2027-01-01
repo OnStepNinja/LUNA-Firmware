@@ -1,4 +1,4 @@
-DOG NS-5000Z Fork for ESP32-S3  v0.24 (prototype, test distribution)
+DOG NS-5000Z Fork for ESP32-S3  v0.25 (prototype, test distribution)
 
 Mount firmware, the successor of the NS-5000. It runs on ESP32-S3 boards with 8MB or 16MB flash and 8MB PSRAM (N8R8, N16R8 and similar). The pins are the same as the NS-4000 for ESP32-S3. This firmware is only for equatorial fork mounts. For a German equatorial mount, install "DOG NS-5000Z". It does not work on an alt-azimuth mount.
 Software on a PC or phone sees it as OnStep, so programs made for OnStep work as they are.
@@ -28,6 +28,7 @@ After the change, do not move the motors until you have finished "First settings
 | StellaDesk + Stellarium (LUNA Store app) | browser |
 | OnStep ASCOM driver, On-Cue | Wi-Fi (port 9999), USB serial, Serial 2 |
 | NINA and other ASCOM / Alpaca software | ASCOM driver or Alpaca |
+| KStars / Ekos and other INDI software | INDI driver "LX200 OnStep" over Wi-Fi (port 9999). You need your own INDI server |
 | SkySafari | Wi-Fi (as a STAR BOOK TEN) |
 
 == How it moves on a fork mount (differences from the German equatorial firmware)
@@ -36,6 +37,11 @@ After the change, do not move the motors until you have finished "First settings
 - Home position: the fork at the meridian (hour angle 0), declination at the pole
 - The hour angle range is +/-180 degrees. A GOTO can also pass below the celestial pole, so watch out for cable wrap
 - The firmware does not know whether the telescope can hit the fork or the base
+
+== Changes in 0.25
+- With INDI (KStars / Ekos and others, driver "LX200 OnStep"), the buttons no longer react late and the temperature warnings are gone
+- There is no weather sensor: questions about temperature, pressure and humidity get fixed values (10 C, 1010 hPa, 50%). They are not real measurements
+- Everything else works as in 0.24, and your settings are kept
 
 == Pins (for ESP32-S3; different from the ESP32 version on the NS-4000 board)
 | ESP32-S3 | Signal | Use |
@@ -78,8 +84,8 @@ After the change, do not move the motors until you have finished "First settings
 - The time is set automatically if the board can reach the Internet. The first location is Tokyo; set your own from the star chart or other software
 
 == Notes
-- This is a test distribution of a prototype. The Japanese version was tested on an ESP32-S3 board alone (GOTO without a flip, STOP, tracking, sync, home, park, power cycle, wireless handbox, star chart, StellaDesk)
-- Not tested yet: motors, the wired handbox, Serial 2 and this English version (the Japanese version was tested)
+- This is a test distribution of a prototype. It was tested on an ESP32-S3 board alone (GOTO without a flip, STOP, tracking, sync, guiding, direction buttons, INDI; with 0.24 also home, park, power cycle, wireless handbox, star chart, StellaDesk)
+- Not tested yet: motors, the wired handbox and Serial 2 (this English version was made from the same source as the Japanese version that was tested)
 - Stay near the mount while it moves and be ready to switch the power off
 - The Wi-Fi of the board, "NS5000Z-xxxx", has no password
 
